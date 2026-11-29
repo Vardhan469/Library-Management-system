@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827"><title>Libra — Library Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <section id="login-screen" class="login-screen">
+    <div class="login-card">
+      <a class="brand login-brand" href="#"><span class="brand-mark">L</span><span>libra<span class="brand-dot">.</span><small>LIBRARY PORTAL</small></span></a>
+      <span class="section-kicker">WELCOME BACK</span>
+      <h1>Sign in to your library</h1>
+      <p class="login-intro">Use the demo credentials to explore the Libra library portal.</p>
+      <div class="demo-credentials"><span>Demo phone</span><strong>9876543210</strong><span>Demo OTP</span><strong>123456</strong></div>
+      <form id="login-form">
+        <label for="login-number">Phone number</label>
+        <input id="login-number" type="tel" inputmode="numeric" autocomplete="tel" value="9876543210" required>
+        <label for="login-otp">One-time password</label>
+        <input id="login-otp" type="text" inputmode="numeric" autocomplete="one-time-code" value="123456" maxlength="6" required>
+        <p id="login-error" class="login-error" aria-live="polite"></p>
+        <button class="primary-btn login-submit" type="submit">Continue to library</button>
+      </form>
+      <small class="login-disclaimer">Demo only: this sample OTP is checked in your browser and is not secure authentication.</small>
+    </div>
+  </section>
+  <div id="app-shell" class="hidden">
+  <aside class="sidebar">
+    <a class="brand" href="#"><span class="brand-mark">L</span><span>libra<span class="brand-dot">.</span><small>LIBRARY PORTAL</small></span></a>
+    <div class="nav-label">WORKSPACE</div>
+    <button class="nav-link active" data-view="dashboard"><span>▦</span> Overview</button>
+    <button class="nav-link" data-view="books"><span>▤</span> Book collection</button>
+    <button class="nav-link" data-view="bookings"><span>◷</span> Online bookings</button>
+    <button class="nav-link" data-view="sales"><span>▥</span> Monthly sales</button>
+    <button class="nav-link" data-view="reviews"><span>★</span> Ratings & reviews</button>
+    <button class="nav-link" data-view="issues"><span>↗</span> Rentals & due dates</button>
+    <div class="sidebar-bottom"><div class="avatar">LB</div><div><strong>Library Admin</strong><small>Administrator</small></div><span class="online"></span></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><div class="eyebrow">LIBRARY MANAGEMENT / <span id="crumb">OVERVIEW</span></div><h1 id="page-title">Good day, Admin <span>✦</span></h1></div><div class="top-actions"><span class="date-chip" id="today"></span><button class="secondary-btn logout-btn" id="logout" type="button">Log out</button><button class="primary-btn" id="quick-add">＋ Add a book</button></div></header>
+    <section id="dashboard-view" class="view">
+      <div class="welcome"><div><span class="welcome-kicker">YOUR LIBRARY AT A GLANCE</span><h2>A little knowledge goes<br> a long way.</h2><p>Keep your collection organized and your readers inspired.</p></div><div class="book-illustration"><div class="sun"></div><div class="book-stack"><i></i><i></i><i></i></div><div class="plant">✳</div></div></div>
+      <div class="stats-grid">
+        <article class="stat-card"><div class="stat-top"><span>Total copies</span><span class="stat-icon lavender">▤</span></div><strong id="stat-total">—</strong><small>Across your collection</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Available now</span><span class="stat-icon mint">✓</span></div><strong id="stat-available">—</strong><small>Ready to be rented</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Rented / reserved</span><span class="stat-icon peach">↗</span></div><strong id="stat-issued">—</strong><small>With members or held for booking</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Book titles</span><span class="stat-icon blue">▧</span></div><strong id="stat-titles">—</strong><small>Unique titles listed</small></article>
+      </div>
+      <div class="content-grid"><section class="panel"><div class="panel-heading"><div><span class="section-kicker">RECENTLY ADDED</span><h3>Book collection</h3></div><button class="text-btn" data-goto="books">View all →</button></div><div id="recent-books" class="recent-list"></div></section>
+      <section class="panel activity-panel"><div class="panel-heading"><div><span class="section-kicker">LIBRARY ACTIVITY</span><h3>Latest transactions</h3></div><button class="text-btn" data-goto="issues">View all →</button></div><div id="recent-issues"></div></section></div>
+    </section>
+    <section id="books-view" class="view hidden"><div class="toolbar"><div><span class="section-kicker">YOUR COLLECTION</span><h2>All books <span class="count-pill" id="book-count">0</span></h2></div><div class="toolbar-actions"><label class="search-box"><span>⌕</span><input id="search" placeholder="Search title, author or ISBN…"></label><button class="primary-btn" id="add-book">＋ Add book</button></div></div><div class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>BOOK DETAILS</th><th>ISBN</th><th>CATEGORY</th><th>AVAILABILITY</th><th></th></tr></thead><tbody id="books-body"></tbody></table></div><div id="books-empty" class="empty hidden">No books found. Try another search or add a new title.</div></div></section>
+    <section id="bookings-view" class="view hidden">
+      <div class="toolbar"><div><span class="section-kicker">ONLINE RESERVATIONS</span><h2>Online bookings</h2><p class="muted">Reserve a book for a selected date and time.</p></div><button class="primary-btn" id="add-booking">＋ New booking</button></div>
+      <div class="rental-stats">
+        <article class="rental-stat"><span>Reserved</span><strong id="booking-active-count">0</strong></article>
+        <article class="rental-stat due-soon-card"><span>Ready to rent</span><strong id="booking-ready-count">0</strong></article>
+        <article class="rental-stat"><span>Upcoming</span><strong id="booking-upcoming-count">0</strong></article>
+      </div>
+      <div class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>CUSTOMER</th><th>BOOK</th><th>BOOKING DATE & TIME</th><th>STATUS</th><th></th></tr></thead><tbody id="bookings-body"></tbody></table></div><div id="bookings-empty" class="empty hidden">No online bookings yet.</div></div>
+    </section>
+    <section id="sales-view" class="view hidden">
+      <div class="toolbar"><div><span class="section-kicker">SALES OVERVIEW</span><h2>Monthly sales report</h2><p class="muted">Sales are tracked separately from rental inventory.</p></div><div class="toolbar-actions"><label class="month-picker">Report month<input id="sales-month" type="month"></label><button class="primary-btn" id="record-sale">＋ Record sale</button></div></div>
+      <div class="rental-stats">
+        <article class="rental-stat"><span>Books sold</span><strong id="sales-units">0</strong></article>
+        <article class="rental-stat"><span>Sales transactions</span><strong id="sales-transactions">0</strong></article>
+        <article class="rental-stat"><span>Revenue</span><strong id="sales-revenue">₹0</strong></article>
+      </div>
+      <section class="panel table-panel report-panel"><div class="panel-heading"><div><span class="section-kicker">SELECTED MONTH</span><h3>Sales by book</h3></div></div><div class="table-wrap"><table><thead><tr><th>BOOK</th><th>ORDERS</th><th>QUANTITY SOLD</th><th>REVENUE</th></tr></thead><tbody id="sales-body"></tbody></table></div><div id="sales-empty" class="empty hidden">No sales recorded for this month.</div></section>
+    </section>
+    <section id="reviews-view" class="view hidden">
+      <div class="toolbar"><div><span class="section-kicker">CUSTOMER FEEDBACK</span><h2>Ratings & reviews</h2><p class="muted">Browse sample customer feedback by book.</p></div><label class="month-picker">Filter by book<select id="review-book-filter"><option value="all">All books</option></select></label></div>
+      <div class="rental-stats">
+        <article class="rental-stat"><span>Average rating</span><strong id="review-average">—</strong></article>
+        <article class="rental-stat"><span>Customer reviews</span><strong id="review-count">0</strong></article>
+        <article class="rental-stat"><span>Books reviewed</span><strong id="review-book-count">0</strong></article>
+      </div>
+      <div id="reviews-list" class="reviews-list"></div><div id="reviews-empty" class="empty hidden">No reviews found.</div>
+    </section>
+    <section id="issues-view" class="view hidden">
+      <div class="toolbar"><div><span class="section-kicker">RENTAL DESK</span><h2>Rentals & due dates</h2><p class="muted">Track books currently out, upcoming due dates and overdue returns.</p></div><button class="primary-btn" id="issue-book">＋ Rent a book</button></div>
+      <div class="rental-stats">
+        <article class="rental-stat"><span>Currently out</span><strong id="rental-active-count">0</strong></article>
+        <article class="rental-stat due-soon-card"><span>Due within 3 days</span><strong id="rental-due-soon-count">0</strong></article>
+        <article class="rental-stat overdue-card"><span>Overdue</span><strong id="rental-overdue-count">0</strong></article>
+      </div>
+      <div class="rental-filters" role="group" aria-label="Filter rentals">
+        <button class="filter-btn active" data-rental-filter="active">Currently out <span id="filter-active-count">0</span></button>
+        <button class="filter-btn" data-rental-filter="due-soon">Due soon <span id="filter-due-soon-count">0</span></button>
+        <button class="filter-btn" data-rental-filter="overdue">Overdue <span id="filter-overdue-count">0</span></button>
+        <button class="filter-btn" data-rental-filter="returned">Returned <span id="filter-returned-count">0</span></button>
+        <button class="filter-btn" data-rental-filter="all">All records <span id="filter-all-count">0</span></button>
+      </div>
+      <div class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>MEMBER</th><th>BOOK</th><th>RENTED ON</th><th>DUE DATE</th><th>RENTAL STATUS</th><th></th></tr></thead><tbody id="issues-body"></tbody></table></div><div id="issues-empty" class="empty hidden">No rental records yet.</div></div>
+    </section>
+  </main>
+  </div>
+  <div class="modal-backdrop hidden" id="modal"><section class="modal"><div class="modal-head"><div><span class="section-kicker" id="modal-kicker">NEW ENTRY</span><h2 id="modal-title">Add a book</h2></div><button class="icon-btn" id="close-modal" aria-label="Close">×</button></div><form id="book-form"><input type="hidden" id="book-id"><div class="form-grid"><label class="full">Book title<input id="title" required placeholder="e.g. The Design of Everyday Things"></label><label>Author<input id="author" required placeholder="Author name"></label><label>ISBN<input id="isbn" required placeholder="ISBN number"></label><label>Category<input id="category" placeholder="e.g. Fiction"></label><label>Quantity<input id="quantity" type="number" min="1" value="1" required></label></div><div class="modal-actions"><button type="button" class="secondary-btn" id="cancel-modal">Cancel</button><button class="primary-btn" type="submit">Save book</button></div></form>
+  <form id="issue-form" class="hidden"><label class="full">Select book<select id="issue-book-id" required></select></label><div class="form-grid"><label>Student name<input id="student-name" required placeholder="Full name"></label><label>Student ID<input id="student-id" required placeholder="e.g. STU1024"></label><label>Rental date<input id="issue-date" type="date" required></label><label>Due date<input id="due-date" type="date" required></label></div><div class="modal-actions"><button type="button" class="secondary-btn" id="cancel-issue">Cancel</button><button class="primary-btn" type="submit">Confirm rental</button></div></form>
+  <form id="booking-form" class="hidden"><div class="form-grid"><label class="full">Select book<select id="booking-book-id" required></select></label><label>Customer name<input id="booking-customer" required placeholder="Full name"></label><label>Member ID<input id="booking-customer-id" required placeholder="e.g. MBR204"></label><label class="full">Booking date and time<input id="booking-at" type="datetime-local" required></label></div><div class="modal-actions"><button type="button" class="secondary-btn" id="cancel-booking">Cancel</button><button class="primary-btn" type="submit">Reserve book</button></div></form>
+  <form id="sale-form" class="hidden"><div class="form-grid"><label class="full">Select book<select id="sale-book-id" required></select></label><label>Quantity<input id="sale-quantity" type="number" min="1" step="1" value="1" required></label><label>Unit price (INR)<input id="sale-price" type="number" min="0.01" step="0.01" placeholder="e.g. 299.00" required></label><label class="full">Sale date<input id="sale-date" type="date" required></label></div><div class="modal-actions"><button type="button" class="secondary-btn" id="cancel-sale">Cancel</button><button class="primary-btn" type="submit">Save sale</button></div></form>
+  </section></div>
+  <div id="toast" class="toast"></div><script src="app.js"></script>
+</body></html>
